@@ -13,3 +13,6 @@ Cargo.lock
 .directory
 .Trash-*
 .nfs*
+
+# Personal
+personal notes/
