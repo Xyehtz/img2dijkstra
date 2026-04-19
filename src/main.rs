@@ -13,14 +13,22 @@ fn main() -> Result<()> {
     // Create the frame that will contain the contents of the video/image
     let mut frame = Mat::default();
 
-    // Get the output from the camera source
-    cam.read(&mut frame)?;
-
-    // Display the contents to the user
-    highgui::imshow("Window", &frame)?;
+    // Display the webcam output constantly with a loop
+    loop {
+        // Get the output from the camera source
+        cam.read(&mut frame)?;
     
-    // The application will only stop execution until a key is pressed
-    highgui::wait_key(0)?;
+        // Display the contents to the user
+        highgui::imshow("Window", &frame)?;
+        
+        // Set key value to 1 to get the value of the key
+        let key = highgui::wait_key(1)?;
+        
+        // The loop will continue forever unless q is pressed. The ASCII binding needs to be provided
+        if key == 113 {
+            break;
+        }
+    }
 
     Ok(())
 }
